@@ -218,12 +218,15 @@ def page(
     css = rel(depth, "css/styles.css")
     icon = rel(depth, "favicon.svg")
     og = BASE + "og-image.png"
+    verification = ""
+    if path == "":
+        verification = '    <meta name="google-site-verification" content="VF0kBOx4XhaMprqkeA2p9FTYyh4H_VaLVBOBfZrzWWo" />\n'
     return f"""<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+{verification}    <title>{title}</title>
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{canon}" />
     <meta property="og:type" content="website" />
